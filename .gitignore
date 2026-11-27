@@ -1,0 +1,9 @@
+# 忽略日志、缓存、上传文件
+*.log
+runtime/
+upload/
+# 忽略IDE配置
+.idea/
+.vscode/
+# 忽略环境配置（可选，如果你不想把数据库密码上传）
+# config.php
