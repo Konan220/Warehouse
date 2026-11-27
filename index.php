@@ -23,6 +23,13 @@ header('X-Content-Type-Options: nosniff');
 
 require __DIR__ . '/bootstrap.php';
 
+cors();
+
+if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'OPTIONS') {
+    http_response_code(204);
+    exit;
+}
+
 try {
     match ((string) ($_GET['action'] ?? '')) {
         'list'   => action_list(),

@@ -88,6 +88,17 @@ function parse_int(mixed $value, string $label, int $min = 0): int
     return $number;
 }
 
+/**
+ * 通配跨域：允许任意来源调用（含 *.warehose.dingdingyu.cn 这类泛解析子域）
+ */
+function cors(): void
+{
+    header('Access-Control-Allow-Origin: *');
+    header('Access-Control-Allow-Methods: GET, POST, OPTIONS');
+    header('Access-Control-Allow-Headers: Content-Type');
+    header('Access-Control-Max-Age: 86400');
+}
+
 function parse_text(mixed $value, string $label, int $maxLength, bool $required = false): string
 {
     $text = is_scalar($value) ? trim((string) $value) : '';

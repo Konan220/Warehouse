@@ -1,0 +1,17 @@
+<?php
+
+declare(strict_types=1);
+
+/**
+ * 环境覆盖配置示例
+ *   复制为 config.local.php 后填入当前环境实际的数据库账号
+ *   config.local.php 已在 .gitignore 中，不会提交到仓库，git pull 也不会覆盖它
+ *   host / port 一般不用写，除非数据库不在本机
+ */
+return [
+    'db' => [
+        'name' => 'your_database',
+        'user' => 'your_user',
+        'pass' => 'your_password',
+    ],
+];
